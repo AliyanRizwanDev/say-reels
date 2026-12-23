@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.7.0
+
+- Step 6, Export: renders every frame with the same code as the preview and encodes H.264 1080x1920 at 30 fps with AAC sound through WebCodecs and Mediabunny. A 15 second reel takes about 5 seconds on an M-series Mac.
+- Clips are decoded frame by frame at the exact times needed, so the export never drifts from the voice.
+- Checks before export, progress with time left, cancel, a player for the result, MP4 download and an SRT captions file.
+- Step 5, Style: caption template picker drawn by the real renderer, word colour presets and a custom colour, caption height, hook card and slow zoom toggles.
+
 ## 0.6.0
 
 - One renderer draws every 1080x1920 frame, shared by the preview and the export.

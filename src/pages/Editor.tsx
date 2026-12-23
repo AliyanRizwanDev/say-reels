@@ -8,6 +8,8 @@ import { TimingStep, timingIsCurrent } from '../steps/TimingStep.tsx';
 import { scriptKey } from '../lib/reel.ts';
 import { VisualsStep } from '../steps/VisualsStep.tsx';
 import { Preview } from '../components/Preview.tsx';
+import { StyleStep } from '../steps/StyleStep.tsx';
+import { ExportStep } from '../steps/ExportStep.tsx';
 
 export type StepId = 'script' | 'voice' | 'timing' | 'visuals' | 'style' | 'export';
 
@@ -16,6 +18,8 @@ export interface StepProps {
   parsed: ParsedScript;
   update: (c: Partial<Reel> | ((r: Reel) => Partial<Reel>)) => void;
   next: () => void;
+  /** has a Pro licence on this device */
+  pro: boolean;
 }
 
 interface StepDef {
@@ -56,10 +60,25 @@ const STEPS: StepDef[] = [
     done: (r, p) => p.beats.length > 0 && (!!r.background || p.beats.every((b) => r.visuals[b.index])),
     render: (p) => <VisualsStep {...p} />,
   },
+  {
+    id: 'style',
+    name: 'Style',
+    blocked: (_, p) => (p.beats.length ? null : 'Write the script first'),
+    done: () => false,
+    render: (p) => <StyleStep {...p} />,
+  },
+  {
+    id: 'export',
+    name: 'Export',
+    blocked: (r, p) => (timingIsCurrent(r, scriptKey(p.words.map((w) => w.norm))) ? null : 'Add your voice and time it first'),
+    done: () => false,
+    render: (p) => <ExportStep {...p} />,
+  },
 ];
 
 export function Editor({ id }: { id: string }) {
   const { reel, update, saved } = useReel(id);
+  const pro = false;
   const [step, setStep] = useState<StepId>('script');
   const parsed = useMemo(() => parseScript(reel?.script ?? ''), [reel?.script]);
 
@@ -106,9 +125,9 @@ export function Editor({ id }: { id: string }) {
         </span>
       </nav>
       <div className="editor-body">
-        <div className="editor-controls">{current.render({ reel, parsed, update, next })}</div>
+        <div className="editor-controls">{current.render({ reel, parsed, update, next, pro })}</div>
         <aside className="editor-preview" aria-label="Preview">
-          <Preview reel={reel} parsed={parsed} watermark />
+          <Preview reel={reel} parsed={parsed} watermark={!pro} />
         </aside>
       </div>
     </div>
