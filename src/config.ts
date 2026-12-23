@@ -8,7 +8,7 @@ export const CONFIG = {
   /** Licence keys from any other store or product are refused. */
   storeId: Number(env.VITE_LS_STORE_ID) || null,
   productId: Number(env.VITE_LS_PRODUCT_ID) || null,
-  price: (env.VITE_PRO_PRICE as string | undefined) ?? '\u20ac24',
+  price: (env.VITE_PRO_PRICE as string | undefined) || '\u20ac24',
   /** Public repository, linked from the footer. */
-  repoUrl: (env.VITE_REPO_URL as string | undefined) ?? 'https://github.com/AliyanRizwanDev/say-reels',
+  repoUrl: (env.VITE_REPO_URL as string | undefined) || 'https://github.com/AliyanRizwanDev/say-reels',
 };

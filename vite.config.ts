@@ -6,5 +6,7 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
   worker: { format: 'es' },
+  // the speech runtime (onnxruntime-web) is one large worker file by design
+  build: { chunkSizeWarningLimit: 700 },
   optimizeDeps: { exclude: ['@huggingface/transformers'] },
 });

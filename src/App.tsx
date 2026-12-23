@@ -1,10 +1,12 @@
 import { Wordmark } from './components/Wordmark.tsx';
-import { Editor } from './pages/Editor.tsx';
 import { Studio } from './pages/Studio.tsx';
 import { Pricing } from './pages/Pricing.tsx';
 import { Landing } from './pages/Landing.tsx';
 import { recheck } from './lib/licence.ts';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+
+// the editor carries the renderer and speech code; the landing page does not need it
+const Editor = lazy(() => import('./pages/Editor.tsx').then((m) => ({ default: m.Editor })));
 import { useRoute } from './lib/route.ts';
 import './styles/app.css';
 import './styles/editor.css';
@@ -35,7 +37,11 @@ export function App() {
         </nav>
       </header>
       <main>
-        {route.page === 'reel' && <Editor key={route.id} id={route.id} />}
+        {route.page === 'reel' && (
+          <Suspense fallback={<p className="page muted">Opening the editor</p>}>
+            <Editor key={route.id} id={route.id} />
+          </Suspense>
+        )}
         {route.page === 'pricing' && <Pricing />}
         {route.page === 'studio' && <Studio />}
         {route.page === 'landing' && <Landing />}

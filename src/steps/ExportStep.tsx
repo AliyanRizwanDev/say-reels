@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { voiceBuffer } from '../lib/audio.ts';
 import { scriptKey } from '../lib/reel.ts';
 import { buildScene } from '../render/build.ts';
-import { exportReel, exportSupport, toSrt, type ExportProgress } from '../render/export.ts';
+import type { ExportProgress } from '../render/export.ts';
+
+// Mediabunny is only loaded on this step
+const exporter = () => import('../render/export.ts');
 import { TEMPLATES } from '../render/scene.ts';
 import { timingIsCurrent } from './TimingStep.tsx';
 import type { StepProps } from '../pages/Editor.tsx';
@@ -26,7 +29,7 @@ export function ExportStep({ reel, parsed, pro }: StepProps) {
   const started = useRef(0);
 
   useEffect(() => {
-    void exportSupport().then(setSupport);
+    void exporter().then((m) => m.exportSupport()).then(setSupport);
     return () => abort.current?.abort();
   }, []);
   useEffect(() => () => void (result && URL.revokeObjectURL(result.url)), [result]);
@@ -54,6 +57,7 @@ export function ExportStep({ reel, parsed, pro }: StepProps) {
     setProgress({ frame: 0, frames: 1 });
     try {
       const voice = await voiceBuffer(reel.voice.blob);
+      const { exportReel } = await exporter();
       const blob = await exportReel(scene, voice, setProgress, abort.current.signal);
       setResult({ blob, url: URL.createObjectURL(blob), sec: (performance.now() - started.current) / 1000 });
     } catch (e) {
@@ -131,7 +135,7 @@ export function ExportStep({ reel, parsed, pro }: StepProps) {
               className="btn"
               onClick={() => {
                 const scene = buildScene(reel, parsed, { watermark: false });
-                if (scene) download(new Blob([toSrt(scene)], { type: 'text/plain' }), `${slug(reel.title)}.srt`);
+                if (scene) void exporter().then((m) => download(new Blob([m.toSrt(scene)], { type: 'text/plain' }), `${slug(reel.title)}.srt`));
               }}
             >
               Captions file (SRT)

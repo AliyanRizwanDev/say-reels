@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.0.0
+
+- GitHub Actions: CI on every push (typecheck, unit tests, copy check, build) and a GitHub Pages deploy on every version tag. Pro settings come from repository variables.
+- `npm run e2e`: the whole flow in Chrome, from the sample script to an MP4 checked with ffprobe. Last run: 98% of words matched, H.264 1080x1920 with AAC.
+- The editor loads on demand and the encoder only on the Export step: the landing page went from 239 KB to 81 KB gzipped.
+- README with how it works, docs/LAUNCH.md with pricing, the shop setup and a launch plan.
+
 ## 0.9.0
 
 - Landing page: the hero plays a real reel drawn live by the renderer and changes caption look each loop. Numbered bands separated by rules: how it works, recording your own voice, and Say Reels against a typical caption app.
