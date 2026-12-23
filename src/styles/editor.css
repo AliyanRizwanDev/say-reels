@@ -770,3 +770,130 @@ kbd {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- chatbot helper and rules ---------- */
+.helper {
+  display: grid;
+  gap: 16px;
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--hard);
+}
+
+.helper-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.helper-tabs button {
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  font: 600 15px/1 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.helper-tabs button .mono {
+  color: var(--graphite);
+  margin-right: 4px;
+}
+
+.helper-tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.helper-tabs button[aria-selected='true'] .mono {
+  color: var(--flare);
+}
+
+.helper-body {
+  display: grid;
+  gap: 14px;
+}
+
+.helper-row {
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.helper-grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.helper-bots {
+  font-size: 14px;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-control);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.segmented button {
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: var(--card);
+  padding: 8px 12px;
+  font: 500 14px/1 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button[aria-checked='true'] {
+  background: var(--highlight);
+  font-weight: 600;
+}
+
+.helper-preview summary,
+.rules summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.helper-preview pre {
+  white-space: pre-wrap;
+  font: 400 12.5px/1.5 var(--mono);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-control);
+  padding: 12px;
+  max-height: 260px;
+  overflow: auto;
+  margin: 10px 0 0;
+}
+
+.rules {
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+
+.rules summary {
+  font: 700 20px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.rules ol {
+  margin: 12px 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.rules li::marker {
+  font-family: var(--mono);
+  color: var(--flare);
+}

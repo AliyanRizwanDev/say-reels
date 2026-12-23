@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { ChatbotHelper } from '../components/ChatbotHelper.tsx';
 import { Teleprompter } from '../components/Teleprompter.tsx';
+import { SCRIPT_RULES } from '../lib/prompts.ts';
 import type { Reel } from '../lib/reel.ts';
-import { CUES, type ParsedScript } from '../lib/script.ts';
+import { CUES, parseScript, type ParsedScript } from '../lib/script.ts';
 
 export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed: ParsedScript; update: (c: Partial<Reel>) => void; next: () => void }) {
   const [rehearse, setRehearse] = useState(false);
   const [line, setLine] = useState(0);
+  const [helper, setHelper] = useState<'idea' | 'script' | null>(null);
 
   const addCue = (cue: string) => {
     const el = document.getElementById('script') as HTMLTextAreaElement | null;
@@ -42,10 +45,30 @@ export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed:
     <section className="step">
       <div className="step-head">
         <h2>Write what you will say</h2>
-        <button className="btn" disabled={!parsed.beats.length} onClick={() => setRehearse(true)}>
-          Rehearse
-        </button>
+        <div className="row">
+          <button className="btn" aria-expanded={helper === 'idea'} onClick={() => setHelper(helper === 'idea' ? null : 'idea')}>
+            Need an idea?
+          </button>
+          <button className="btn" aria-expanded={helper === 'script'} onClick={() => setHelper(helper === 'script' ? null : 'script')}>
+            Write it with a chatbot
+          </button>
+          <button className="btn" disabled={!parsed.beats.length} onClick={() => setRehearse(true)}>
+            Rehearse
+          </button>
+        </div>
       </div>
+      {helper && (
+        <ChatbotHelper
+          key={helper}
+          initial={helper}
+          hasScript={!!reel.script.trim()}
+          onScript={(script) => {
+            const first = parseScript(script).beats[0]?.text.slice(0, 48);
+            update({ script, ...(reel.title === 'Untitled reel' && first ? { title: first } : {}) });
+            setHelper(null);
+          }}
+        />
+      )}
       <p className="muted">
         One sentence per line. Each line gets its own picture. Put a cue like <code>[excited]</code> in front of a line to remind
         yourself how to say it, and wrap a word in <code>*asterisks*</code> to make it pop in the captions.
@@ -105,6 +128,18 @@ export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed:
           ))}
         </ul>
       )}
+
+      <details className="rules" open={!reel.script.trim()}>
+        <summary>Script rules</summary>
+        <ol>
+          {SCRIPT_RULES.map((r) => (
+            <li key={r.title}>
+              <strong>{r.title}.</strong> {r.detail}
+            </li>
+          ))}
+        </ol>
+        <p className="muted">The checks above test the first three as you type. The chatbot prompt includes the same list.</p>
+      </details>
 
       <div className="step-foot">
         <button className="btn btn-primary" disabled={!parsed.beats.length || parsed.notes.some((n) => n.level === 'error')} onClick={next}>

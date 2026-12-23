@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.1.0
+
+- Script step: "Need an idea?" copies a prompt that asks any chatbot (ChatGPT, Claude, Gemini, Perplexity) to look up what is being talked about in your niche in the last 30 days and suggest ten reels, each with a hook, a reason to post it now and a source link. No API key; the same copy and paste flow as iTalkStudio.
+- "Write it with a chatbot" copies a script prompt with your idea, length (15 to 60 seconds, turned into a word range), tone and platform. Paste the whole answer back and the script is taken from its last code block; line numbers and bullets are removed. A new reel takes its title from the hook.
+- Script rules under the script box: seven rules, the same list the script prompt sends, so you and the chatbot write to one standard.
+- Tests for the prompts and for pulling a script out of a pasted answer.
+
 ## 1.0.1
 
 - Copy rewritten against Wikipedia's "Signs of AI writing": no bold-label lists in the docs, no "X, not Y" contrasts, and no repeated three-part slogans. The README now explains each part in plain paragraphs.
