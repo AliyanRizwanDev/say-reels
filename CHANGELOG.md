@@ -2,6 +2,12 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.0.1
+
+- Copy rewritten against Wikipedia's "Signs of AI writing": no bold-label lists in the docs, no "X, not Y" contrasts, and no repeated three-part slogans. The README now explains each part in plain paragraphs.
+- `npm run copycheck` checks those patterns: the page's vocabulary list, contrast patterns, "no X, no Y" slogans, bold-label list items, Title Case headings, curly quotes and em dashes. It now also covers index.html and the changelog.
+- LinkedIn draft in docs/LAUNCH.md rewritten to sound like one person talking.
+
 ## 1.0.0
 
 - GitHub Actions: CI on every push (typecheck, unit tests, copy check, build) and a GitHub Pages deploy on every version tag. Pro settings come from repository variables.
@@ -31,7 +37,7 @@ Each version is one tagged commit. Newest first.
 ## 0.6.0
 
 - One renderer draws every 1080x1920 frame, shared by the preview and the export.
-- Five caption looks: Pop, Karaoke, Sticker, Story and Subtitle. Captions break at pauses and punctuation, not only by word count.
+- Five caption looks: Pop, Karaoke, Sticker, Story and Subtitle. Captions also break at pauses and punctuation, besides the word limit.
 - Hook card: the first line as a tilted sticker, fully drawn on frame one so it works as the cover.
 - Step 4, Visuals: a picture, clip or paint per line, bulk add in order, and a background that runs under the whole reel. Tall media fills the frame; wide media sits over a blurred copy. Slow push-in on each picture.
 - Live preview in a phone frame, synced to the voice, with play, pause and scrub.

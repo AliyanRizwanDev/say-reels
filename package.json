@@ -1,6 +1,6 @@
 {
   "name": "say-reels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make short vertical videos from your own voice, in the browser.",
   "scripts": {
     "dev": "vite",

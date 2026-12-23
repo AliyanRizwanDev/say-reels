@@ -62,7 +62,7 @@ export function Pricing() {
           <h1>
             Free to make. <span className="mark">Pay once</span> if you want more.
           </h1>
-          <p className="muted lede">No sign-up, no credits, no monthly bill. Pro removes the label and adds the extra looks.</p>
+          <p className="muted lede">The free version has no limit on reels. Pro is a single payment that removes the label and adds two caption looks.</p>
         </div>
       </div>
 

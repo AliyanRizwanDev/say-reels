@@ -6,22 +6,19 @@ Notes for the owner, written 23 Dec 2026. Prices and competitor numbers come fro
 
 Caption and faceless-video tools (Submagic, Captions, Opus Clip, CapCut Pro, SendShort, HeyGen) sell monthly plans, roughly $15 to $30 a month, with credits or minute limits. Most of them upload your files and push AI voices.
 
-Say Reels is different in three ways a creator notices on day one:
+Say Reels costs nothing to run per video, because the user's own browser does the rendering. That lets the free version have no limit. It also defaults to the creator's own voice, read from a teleprompter, and it never uploads their files or asks for an account.
 
-1. **Free with no limit**, because the user's device does the work. There is no per-video server cost to recover.
-2. **Your own voice** is the default, with a teleprompter built for reading to camera-less video.
-3. **Private**: nothing is uploaded, and no account is needed.
-
-The one-line pitch: *"Captioned reels from your own voice. Free, in your browser, nothing uploaded."*
+The one-line pitch: *"Make captioned reels from your own voice, in your browser, for free."*
 
 ## Money
 
 ### Now: one-time Pro (€24)
 
-- Free: everything needed to make and post a reel, with a small "Made with Say Reels" label and three caption looks.
-- Pro, paid once: no label, all caption looks, and new ones as they ship.
-- Sold through Lemon Squeezy as merchant of record, about 5% plus 50 cents a sale. They handle EU VAT and invoices, so no company is needed to start. Registering as a sole trader (Gewerbe) is still worth doing once sales are regular; ask a tax adviser.
-- Why one-time: it is the clearest contrast with monthly competitors, and buyers of indie tools convert better on it. The free label is also marketing: every free reel posted is an ad.
+The free version has everything needed to make and post a reel. It adds a small "Made with Say Reels" label and offers three of the five caption looks. Pro is paid once and removes the label, unlocks all the caption looks and includes new ones as they ship.
+
+Pro is sold through Lemon Squeezy as merchant of record, about 5% plus 50 cents a sale. They handle EU VAT and invoices, so no company is needed to start. Registering as a sole trader (Gewerbe) is still worth doing once sales are regular; ask a tax adviser.
+
+A single payment stands out against competitors that bill monthly. It is also the kind of price buyers of small independent tools are used to. The label on free exports does some of the marketing: every free reel that gets posted shows people where it was made.
 
 ### Later, once people use it
 
@@ -44,28 +41,27 @@ Do not add a subscription until people ask for something that costs money every 
 
 ## Launch order
 
-1. **Your own channel first.** Make the next iTalkAnime short with Say Reels and post it. Real use finds the rough edges.
-2. **LinkedIn** (draft below), with a 20-second screen recording: script, record, export, the finished reel.
-3. **Reddit**: r/NewTubers, r/SideProject, r/InstagramMarketing. Lead with "free and nothing is uploaded", answer every comment.
-4. **Product Hunt** on a Tuesday or Wednesday, once a few real users have made reels.
-5. **Short videos about making short videos.** Each Say Reels reel you post shows the label; that is the loop.
+1. Make the next iTalkAnime short with Say Reels and post it. Using it for real will show the rough edges before anyone else sees them.
+2. Post on LinkedIn (draft below) with a 20-second screen recording that goes from the script to the finished reel.
+3. Post in r/NewTubers, r/SideProject and r/InstagramMarketing. Open with the fact that it is free and runs in the browser, and answer every comment.
+4. Launch on Product Hunt on a Tuesday or Wednesday, after a few people outside your circle have made reels with it.
+5. Keep posting reels made with it. Free exports carry the small label, so each one points back to the tool.
 
 ## LinkedIn post (draft)
 
-> I built Say Reels: you write a few lines, read them out, and it turns your voice into a captioned vertical video for Reels, TikTok and Shorts.
->
-> Everything runs in the browser. Speech recognition (Whisper) runs on your device, the video is encoded with WebCodecs, and your files are never uploaded. That is why it can be free with no limit: there is no server bill per video.
->
-> A few things I learned building it:
-> - Transcribing is not the hard part. Aligning what the model heard to what you wrote is. Captions always show your script, even when the model mishears a word.
-> - An 8-bit speech model looked fine on paper and looped on a single phrase in practice. Testing with a real voice caught it.
-> - One renderer for both the preview and the export means what you see is what you get.
->
-> It started as the tool I use for my own YouTube channel. Try it, break it, and tell me what is missing: [link]
->
-> #buildinpublic #webdev #react #typescript
+Rewrite this in your own words before posting. A post that sounds like you will do better than one that sounds polished.
 
-Post the link in the first comment if LinkedIn's reach on link posts is still low.
+> I made a tool for my own YouTube shorts and turned it into something anyone can use. It's called Say Reels.
+>
+> You write a few lines, read them into your mic, and it gives you a vertical video with captions that follow your voice word by word. It runs in the browser. Nothing gets uploaded, which is also why I can keep it free: there's no server bill for each video.
+>
+> The part that took longest was the timing. The speech model (Whisper, running on your laptop) tells you when words were said, but it mishears some of them. So the app lines up what it heard against what you wrote and fills in the gaps. The captions always show your script.
+>
+> One bug I'm glad I caught: the smaller, compressed version of the model looked fine in the docs and then repeated "the three options" thirty times on a real recording. Switching one part back to full precision fixed it, at the cost of a bigger download.
+>
+> If you make short videos, I'd like to hear what's missing: [link]
+
+Put the link in the first comment if LinkedIn is still holding back posts with links.
 
 ## What to measure
 

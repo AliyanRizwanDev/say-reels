@@ -1,19 +1,23 @@
 # Say Reels
 
-**Say it. Get a reel.** Write a few lines, read them out, and Say Reels turns your voice into a captioned 1080x1920 video for Instagram Reels, TikTok and YouTube Shorts.
+Say Reels turns a short script and your own voice into a captioned 1080x1920 video for Instagram Reels, TikTok and YouTube Shorts.
 
-Everything runs in the browser: recording, speech recognition, rendering and MP4 encoding. There is no server, no sign-up, and no file ever leaves the device.
+It runs entirely in the browser. Recording, speech recognition, rendering and MP4 encoding all happen on your machine, so there is no account to create and your files are never uploaded.
+
+Live: https://aliyanrizwandev.github.io/say-reels/
 
 ![Landing page](docs/images/landing.png)
 
 ## What it does
 
-1. **Script.** One line per shot. `[excited]` cues tell you how to read a line; `*asterisks*` make a word pop in the captions. It warns when the hook runs past 12 words, opens on a greeting, or the reel goes past 60 seconds.
-2. **Voice.** Record with a teleprompter that scrolls with you (Space marks each new line), or upload a voice file, such as an MP3 from ElevenLabs. No API keys.
-3. **Timing.** Whisper runs on the device in a web worker and finds when each word was said. The transcript is aligned to the script, so captions always show what you wrote.
-4. **Visuals.** A picture, clip or paint per line, or one background clip under the whole reel.
-5. **Style.** Five caption looks, word colour, caption height, a hook card and a slow zoom.
-6. **Export.** H.264 1080x1920 at 30 fps with AAC sound, encoded with WebCodecs. A 15-second reel takes about 5 seconds on an M-series Mac. Also exports an SRT file.
+A reel goes through six steps in the editor.
+
+1. Write the script, one line per shot. A cue such as `[excited]` reminds you how to read a line, and a word in `*asterisks*` pops in the captions. The editor warns when the hook is longer than 12 words, opens with a greeting, or the reel runs past 60 seconds.
+2. Record yourself with a teleprompter that scrolls as you read (press Space at each new line), or upload a voice file you already have, such as an MP3 from ElevenLabs. No API keys are needed.
+3. Whisper runs in a web worker and finds when each word was said. The result is matched to your script, so the captions show what you wrote even when a word is misheard.
+4. Give each line a picture, a clip or a plain colour, or put one background clip under the whole reel.
+5. Pick one of five caption looks, a word colour and the caption height. The hook card and the slow zoom can be turned off.
+6. Export an H.264 MP4 at 30 fps with AAC sound. A 15-second reel takes about 5 seconds on an M-series Mac. An SRT captions file is available too.
 
 | Script | Visuals | Export |
 |---|---|---|
@@ -34,15 +38,19 @@ voice ──decode, 16 kHz mono──▶ Whisper (worker) ──▶ heard words 
               CanvasSource (H.264) + AudioBufferSource (AAC) ──▶ MP4
 ```
 
-- **One renderer.** [src/render/scene.ts](src/render/scene.ts) draws a frame at any time `t`. The live preview calls it on every animation frame against the playing voice. The exporter calls it for each of the 30 frames per second, so the preview matches the file.
-- **Alignment, not transcription.** [src/lib/align.ts](src/lib/align.ts) aligns the words Whisper heard to the script with a Needleman-Wunsch style pass. Close matches count ("3" for "three"), and misheard words get times from their neighbours. In tests, 98% of script words matched on a synthetic voice.
-- **Frame-exact clips.** The exporter works out every timestamp each clip will be asked for, then decodes them in order with Mediabunny's `CanvasSink`. The export never drifts from the voice.
-- **Local first.** Reels and media live in IndexedDB ([src/lib/store.ts](src/lib/store.ts)). The speech model (`whisper-tiny_timestamped`, fp32 encoder with an 8-bit decoder, about 65 MB) downloads once and is cached.
-- **Paid tier without a backend.** Pro licence keys are checked against the Lemon Squeezy License API straight from the browser ([src/lib/licence.ts](src/lib/licence.ts)). Activations are limited per device, rechecked weekly, and keys from other stores are refused.
+There is one renderer. [src/render/scene.ts](src/render/scene.ts) draws the frame for any time `t`. The live preview calls it on every animation frame while the voice plays, and the exporter calls it 30 times per second of video, so the file looks like the preview.
+
+The hard part of the timing step is matching, since Whisper's transcript is used only for its timestamps. [src/lib/align.ts](src/lib/align.ts) lines up the heard words with the script words using global sequence alignment (Needleman-Wunsch). Near matches count, such as "3" for "three", and a word that was misheard gets a time between its neighbours. On the test voice, 98% of the script's words were matched.
+
+Clips in the export are decoded at exact frame times. The exporter first lists every timestamp a clip will be asked for, then reads them in order through Mediabunny's `CanvasSink`, so the picture stays in step with the voice.
+
+Reels and their media are kept in IndexedDB ([src/lib/store.ts](src/lib/store.ts)). The speech model is `whisper-tiny_timestamped` with a full-precision encoder and an 8-bit decoder. It is about 65 MB, downloaded once and then cached. An 8-bit encoder was tried first and repeated one phrase over and over; it matched 18% of the words.
+
+Pro licence keys are checked against the Lemon Squeezy License API from the browser ([src/lib/licence.ts](src/lib/licence.ts)). That API accepts requests from any site and needs no secret key. A key can be active in three browsers, is checked again each week, and is refused if it was sold by another store.
 
 ## Stack
 
-React 19, TypeScript, Vite. [Mediabunny](https://mediabunny.dev) for MP4 muxing and decoding, [Transformers.js](https://huggingface.co/docs/transformers.js) with ONNX Runtime Web for Whisper, Vitest and Playwright for tests. Plain CSS with a small design system ([docs/DESIGN.md](docs/DESIGN.md)).
+React 19, TypeScript and Vite. [Mediabunny](https://mediabunny.dev) writes and reads MP4 files, and [Transformers.js](https://huggingface.co/docs/transformers.js) runs Whisper on ONNX Runtime Web. Tests use Vitest and Playwright. The CSS is hand-written against the rules in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Run it
 
@@ -51,17 +59,17 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # unit tests: script parser, alignment, captions
 npm run e2e          # the whole flow in Chrome, then ffprobe on the MP4 (macOS, needs ffmpeg)
-npm run copycheck    # interface text: no filler words, emoji or em dashes
+npm run copycheck    # interface text and docs against the writing rules
 ```
 
-Export needs a browser with WebCodecs and an H.264 encoder: Chrome, Edge or Safari.
+Exporting needs WebCodecs with an H.264 encoder, which Chrome, Edge and Safari have. Firefox does not.
 
 ## Deploy
 
-Tagging a version (`git tag v1.0.0 && git push --tags`) builds and publishes the site to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). To sell Pro, set these repository variables under Settings, Secrets and variables, Actions: `CHECKOUT_URL`, `LS_STORE_ID`, `LS_PRODUCT_ID`, and optionally `PRO_PRICE`. See [.env.example](.env.example).
+Pushing a version tag (`git tag v1.1.0 && git push --tags`) builds the site and publishes it to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). To sell Pro, add the repository variables `CHECKOUT_URL`, `LS_STORE_ID` and `LS_PRODUCT_ID` under Settings > Secrets and variables > Actions. `PRO_PRICE` is optional. See [.env.example](.env.example).
 
 ## History
 
-Each version is one tagged commit; [CHANGELOG.md](CHANGELOG.md) says what changed in each. Say Reels grew out of iTalkStudio, a private tool I built to produce videos for my YouTube channel. Say Reels is a separate, public product with its own code.
+Each version is one tagged commit, and [CHANGELOG.md](CHANGELOG.md) lists what changed in it. Say Reels grew out of iTalkStudio, the private tool I use to make videos for my YouTube channel. The code here was written for Say Reels.
 
 Made by Mohammad Aliyan.

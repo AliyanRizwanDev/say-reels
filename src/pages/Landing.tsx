@@ -28,8 +28,8 @@ export function Landing() {
             Get a <span className="mark">reel</span>.
           </h1>
           <p className="lede">
-            Write a few lines, read them out, and Say Reels turns your voice into a captioned vertical video. It all happens in your
-            browser: free, no sign-up, nothing uploaded.
+            Write a few lines, read them out, and Say Reels turns your voice into a captioned vertical video. It runs in your browser,
+            so your recordings stay on your computer and there is nothing to sign up for.
           </p>
           <div className="row">
             <a className="btn btn-primary btn-lg" href="#/studio">
@@ -67,11 +67,11 @@ export function Landing() {
       <section className="band band-split">
         <header className="band-head">
           <span className="band-num mono">02</span>
-          <h2>Your voice, not a robot's</h2>
+          <h2>Viewers stay for a real voice</h2>
         </header>
         <div className="split">
           <p className="lede">
-            Viewers stay for a person. The teleprompter shows your script line by line with cues like <code>[whisper]</code> or{' '}
+            The teleprompter shows your script line by line with cues like <code>[whisper]</code> or{' '}
             <code>[excited]</code>, so you remember how to say it. Tap Space as you move to the next line and every picture lands on its
             sentence.
           </p>
