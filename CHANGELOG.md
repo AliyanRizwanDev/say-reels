@@ -2,6 +2,12 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.2.0
+
+- Script format: one line per beat, [cues] for how to read a line, *asterisks* for emphasised caption words.
+- Checks while you write: hook over 12 words, a greeting as the opening, over 60 seconds, unclosed asterisks, lines too long for one picture.
+- Unit tests with Vitest.
+
 ## 0.1.0
 
 - Vite, React 19 and TypeScript project that builds to a static site.
