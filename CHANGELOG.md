@@ -2,6 +2,12 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.3.0
+
+- Reels and their media are saved in the browser with IndexedDB and saved again half a second after each edit.
+- Your reels: list, new reel, the octopus sample, delete with its files.
+- Editor with numbered steps. Step 1, Script: live counts and checks, a cue bar that adds [cues] to the current line, and a teleprompter to rehearse.
+
 ## 0.2.0
 
 - Script format: one line per beat, [cues] for how to read a line, *asterisks* for emphasised caption words.

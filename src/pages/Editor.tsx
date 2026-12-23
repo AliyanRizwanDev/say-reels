@@ -1,0 +1,94 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import type { Reel } from '../lib/reel.ts';
+import { parseScript, type ParsedScript } from '../lib/script.ts';
+import { useReel } from '../lib/useReel.ts';
+import { ScriptStep } from '../steps/ScriptStep.tsx';
+
+export type StepId = 'script' | 'voice' | 'timing' | 'visuals' | 'style' | 'export';
+
+export interface StepProps {
+  reel: Reel;
+  parsed: ParsedScript;
+  update: (c: Partial<Reel> | ((r: Reel) => Partial<Reel>)) => void;
+  next: () => void;
+}
+
+interface StepDef {
+  id: StepId;
+  name: string;
+  /** why the step cannot be opened yet, or null */
+  blocked: (r: Reel, p: ParsedScript) => string | null;
+  done: (r: Reel, p: ParsedScript) => boolean;
+  render: (p: StepProps) => ReactNode;
+}
+
+const STEPS: StepDef[] = [
+  {
+    id: 'script',
+    name: 'Script',
+    blocked: () => null,
+    done: (_, p) => p.beats.length > 0 && !p.notes.some((n) => n.level === 'error'),
+    render: (p) => <ScriptStep {...p} />,
+  },
+];
+
+export function Editor({ id }: { id: string }) {
+  const { reel, update, saved } = useReel(id);
+  const [step, setStep] = useState<StepId>('script');
+  const parsed = useMemo(() => parseScript(reel?.script ?? ''), [reel?.script]);
+
+  if (reel === undefined) return <p className="page muted">Opening the reel</p>;
+  if (reel === null)
+    return (
+      <div className="page empty">
+        <h2>This reel is not in this browser</h2>
+        <p className="muted">Reels are saved in the browser they were made in. Open it there, or start a new one.</p>
+        <a className="btn" href="#/studio">
+          Your reels
+        </a>
+      </div>
+    );
+
+  const index = STEPS.findIndex((s) => s.id === step);
+  const current = STEPS[index] ?? STEPS[0];
+  const next = () => {
+    const n = STEPS[index + 1];
+    if (n && !n.blocked(reel, parsed)) setStep(n.id);
+  };
+
+  return (
+    <div className="editor">
+      <nav className="steps" aria-label="Steps">
+        {STEPS.map((s, i) => {
+          const why = s.blocked(reel, parsed);
+          return (
+            <button
+              key={s.id}
+              className={`step-tab${s.id === current.id ? ' is-current' : ''}`}
+              disabled={!!why}
+              title={why ?? undefined}
+              aria-current={s.id === current.id ? 'step' : undefined}
+              onClick={() => setStep(s.id)}
+            >
+              <span className="mono">{s.done(reel, parsed) ? '\u2713' : String(i + 1).padStart(2, '0')}</span>
+              {s.name}
+            </button>
+          );
+        })}
+        <span className="save-state mono muted" aria-live="polite">
+          {saved ? 'Saved' : 'Saving'}
+        </span>
+      </nav>
+      <div className="editor-body">
+        <div className="editor-controls">{current.render({ reel, parsed, update, next })}</div>
+        <aside className="editor-preview" aria-label="Preview">
+          <div className="reel-frame">
+            <div className="reel-placeholder">
+              <p>{parsed.beats[0]?.text ?? 'Your hook shows here'}</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
