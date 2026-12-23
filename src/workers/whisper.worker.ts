@@ -11,7 +11,9 @@ const files = new Map<string, { loaded: number; total: number }>();
 
 function load() {
   asr ??= pipeline('automatic-speech-recognition', MODEL, {
-    dtype: 'q8',
+    // an 8-bit encoder garbles tiny's output (it loops on one phrase); a full-size encoder with an 8-bit decoder
+    // transcribes cleanly at about 65 MB
+    dtype: { encoder_model: 'fp32', decoder_model_merged: 'q8' },
     device: 'wasm',
     progress_callback: (p: { status: string; file?: string; loaded?: number; total?: number }) => {
       if (p.status !== 'progress' || !p.file) return;

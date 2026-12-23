@@ -74,7 +74,7 @@ export function TimingStep({ reel, parsed, update, next }: StepProps) {
         </div>
       )}
       {!current && !busy && status.phase === 'idle' && (
-        <p className="muted">The first time, the browser downloads a 40 MB speech model. After that it works offline.</p>
+        <p className="muted">The first time, the browser downloads a 65 MB speech model. After that it works offline.</p>
       )}
 
       {busy && (

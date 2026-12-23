@@ -6,6 +6,8 @@ import { ScriptStep } from '../steps/ScriptStep.tsx';
 import { VoiceStep } from '../steps/VoiceStep.tsx';
 import { TimingStep, timingIsCurrent } from '../steps/TimingStep.tsx';
 import { scriptKey } from '../lib/reel.ts';
+import { VisualsStep } from '../steps/VisualsStep.tsx';
+import { Preview } from '../components/Preview.tsx';
 
 export type StepId = 'script' | 'voice' | 'timing' | 'visuals' | 'style' | 'export';
 
@@ -46,6 +48,13 @@ const STEPS: StepDef[] = [
     blocked: (r) => (r.voice ? null : 'Add your voice first'),
     done: (r, p) => timingIsCurrent(r, scriptKey(p.words.map((w) => w.norm))),
     render: (p) => <TimingStep {...p} />,
+  },
+  {
+    id: 'visuals',
+    name: 'Visuals',
+    blocked: (_, p) => (p.beats.length ? null : 'Write the script first'),
+    done: (r, p) => p.beats.length > 0 && (!!r.background || p.beats.every((b) => r.visuals[b.index])),
+    render: (p) => <VisualsStep {...p} />,
   },
 ];
 
@@ -99,11 +108,7 @@ export function Editor({ id }: { id: string }) {
       <div className="editor-body">
         <div className="editor-controls">{current.render({ reel, parsed, update, next })}</div>
         <aside className="editor-preview" aria-label="Preview">
-          <div className="reel-frame">
-            <div className="reel-placeholder">
-              <p>{parsed.beats[0]?.text ?? 'Your hook shows here'}</p>
-            </div>
-          </div>
+          <Preview reel={reel} parsed={parsed} watermark />
         </aside>
       </div>
     </div>

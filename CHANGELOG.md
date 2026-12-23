@@ -2,9 +2,18 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.6.0
+
+- One renderer draws every 1080x1920 frame, shared by the preview and the export.
+- Five caption looks: Pop, Karaoke, Sticker, Story and Subtitle. Captions break at pauses and punctuation, not only by word count.
+- Hook card: the first line as a tilted sticker, fully drawn on frame one so it works as the cover.
+- Step 4, Visuals: a picture, clip or paint per line, bulk add in order, and a background that runs under the whole reel. Tall media fills the frame; wide media sits over a blurred copy. Slow push-in on each picture.
+- Live preview in a phone frame, synced to the voice, with play, pause and scrub.
+- Fix: the speech model used an 8-bit encoder that looped on one phrase (18% of words matched in a test). A full-size encoder with an 8-bit decoder matches 98%.
+
 ## 0.5.0
 
-- Step 3, Timing: Whisper (tiny, multilingual, 8-bit) runs in a web worker and finds when each word is said. The model downloads once, about 40 MB, and is cached.
+- Step 3, Timing: Whisper (tiny, multilingual, 8-bit) runs in a web worker and finds when each word is said. The model downloads once, about 65 MB, and is cached.
 - The transcript is aligned to the script word by word, so captions always show what you wrote; misheard words get times between their neighbours.
 - Without recognition: use the line taps from recording, or spread the words evenly.
 - Play from any line or word; the spoken word is highlighted while the voice plays. A warning when less than 60% of the script is heard.

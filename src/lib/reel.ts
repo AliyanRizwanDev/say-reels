@@ -57,6 +57,8 @@ export interface Reel {
   timing: Timing | null;
   /** by beat index */
   visuals: Record<number, Visual>;
+  /** under every line that has no picture of its own; a video plays on through the whole reel */
+  background?: Visual | null;
   style: Style;
 }
 
@@ -73,6 +75,7 @@ export function newReel(script = ''): Reel {
     voice: null,
     timing: null,
     visuals: {},
+    background: null,
     style: { ...DEFAULT_STYLE },
   };
 }

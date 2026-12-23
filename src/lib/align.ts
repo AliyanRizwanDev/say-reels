@@ -34,7 +34,9 @@ function similar(a: string, b: string): number {
  */
 export function alignTranscript(parsed: ParsedScript, heard: HeardWord[], duration: number): { words: WordTime[]; matched: number } {
   const S = parsed.words.map((w) => w.norm);
-  const H = heard.map((h) => ({ ...h, norm: normalize(h.text) })).filter((h) => h.norm);
+  const H = heard
+    .map((h) => ({ start: Math.min(h.start, duration), end: Math.min(h.end, duration), norm: normalize(h.text) }))
+    .filter((h) => h.norm);
   const m = S.length, n = H.length;
   if (!m) return { words: [], matched: 0 };
 

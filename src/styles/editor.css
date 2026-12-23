@@ -477,3 +477,127 @@ kbd {
 .word-on {
   background: var(--highlight);
 }
+
+/* ---------- visuals ---------- */
+.bg-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.bg-panel h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.visual-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.visual-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.visual-line {
+  font-weight: 500;
+}
+
+.visual-row-controls {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.thumb {
+  width: 45px;
+  height: 80px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  object-fit: cover;
+  background: var(--rule);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--graphite);
+  flex: none;
+}
+
+.thumb-empty {
+  border-style: dashed;
+}
+
+.paints {
+  display: flex;
+  gap: 4px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch[aria-pressed='true'] {
+  outline: 2px solid var(--flare);
+  outline-offset: 2px;
+}
+
+.paint-ink { background: #141210; }
+.paint-flare { background: #ff5a1f; }
+.paint-sun { background: #ffd23f; }
+.paint-sea { background: #12355b; }
+.paint-paper { background: #f4efe6; }
+.paint-grid {
+  background-color: #f4efe6;
+  background-image: linear-gradient(rgb(20 18 16 / 20%) 1px, transparent 1px), linear-gradient(90deg, rgb(20 18 16 / 20%) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ---------- preview ---------- */
+.preview {
+  display: grid;
+  gap: 12px;
+}
+
+.reel-frame canvas {
+  cursor: pointer;
+}
+
+.preview-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.preview-play {
+  min-width: 76px;
+  justify-content: center;
+}
+
+.preview-bar input[type='range'] {
+  accent-color: var(--flare);
+  width: 100%;
+}
+
+.preview-hint {
+  font-size: 13px;
+  text-align: center;
+}
