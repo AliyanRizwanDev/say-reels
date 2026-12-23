@@ -9,6 +9,7 @@ const exporter = () => import('../render/export.ts');
 import { TEMPLATES } from '../render/scene.ts';
 import { timingIsCurrent } from './TimingStep.tsx';
 import type { StepProps } from '../pages/Editor.tsx';
+import { PostDetails } from '../components/PostDetails.tsx';
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'reel';
 
@@ -20,7 +21,7 @@ function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 
-export function ExportStep({ reel, parsed, pro }: StepProps) {
+export function ExportStep({ reel, parsed, pro, update }: StepProps) {
   const [support, setSupport] = useState<string | null | undefined>(undefined);
   const [progress, setProgress] = useState<ExportProgress | null>(null);
   const [result, setResult] = useState<{ blob: Blob; url: string; sec: number } | null>(null);
@@ -140,10 +141,10 @@ export function ExportStep({ reel, parsed, pro }: StepProps) {
             >
               Captions file (SRT)
             </button>
-            <p className="muted">Post it with the first line of your script as the caption. It is already the hook.</p>
           </div>
         </div>
       )}
+      <PostDetails reel={reel} hook={parsed.beats[0]?.text ?? ''} update={update} />
     </section>
   );
 }

@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.2.0
+
+- The script prompt now asks for a title, a post caption and 3 to 5 hashtags. They come back inside the same code block as the script, each under its own @@ marker, the way iTalkStudio reads its answers.
+- Pasting the answer fills the script and the reel title, and saves the caption and hashtags with the reel.
+- Export step ends with "Post it": the title (with a 60 character count), the caption and the hashtags, each editable with its own copy button, plus Copy all. Without a chatbot answer you can type them there.
+- An answer without markers still works: all of it is read as the script.
+
 ## 1.1.0
 
 - Script step: "Need an idea?" copies a prompt that asks any chatbot (ChatGPT, Claude, Gemini, Perplexity) to look up what is being talked about in your niche in the last 30 days and suggest ten reels, each with a hook, a reason to post it now and a source link. No API key; the same copy and paste flow as iTalkStudio.

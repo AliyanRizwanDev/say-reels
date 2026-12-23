@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extractScript, ideaPrompt, SCRIPT_RULES, scriptPrompt } from './prompts.ts';
+import { extractScript, ideaPrompt, parseAnswer, SCRIPT_RULES, scriptPrompt } from './prompts.ts';
 import { parseScript } from './script.ts';
 
 describe('extractScript', () => {
@@ -35,5 +35,39 @@ describe('prompts', () => {
     const p = ideaPrompt({ niche: '', platform: 'Instagram Reels', audience: '' });
     expect(p).toContain('last 30 days');
     expect(p).toContain('suggest three niches');
+  });
+});
+
+describe('parseAnswer', () => {
+  const answer = `PART A: NOTES
+- hooks
+\`\`\`
+@@SCRIPT
+[curious] Ever wake up at *3 am*?
+Your body is switching sleep stages.
+@@TITLE
+"Why You Wake Up at 3 AM"
+@@CAPTION
+It is not random.
+What time do you wake up?
+@@HASHTAGS
+#sleep   #health
+#sleepscience
+\`\`\``;
+
+  it('splits the script from the title, caption and hashtags', () => {
+    const a = parseAnswer(answer);
+    expect(a.script).toBe('[curious] Ever wake up at *3 am*?\nYour body is switching sleep stages.');
+    expect(a.post).toEqual({ title: 'Why You Wake Up at 3 AM', caption: 'It is not random.\nWhat time do you wake up?', hashtags: '#sleep #health #sleepscience' });
+  });
+
+  it('reads markers with the text on the same line', () => {
+    const a = parseAnswer('```\n@@SCRIPT\nOne line.\n@@TITLE: Short title\n```');
+    expect(a.post?.title).toBe('Short title');
+    expect(a.script).toBe('One line.');
+  });
+
+  it('treats an answer without markers as only a script', () => {
+    expect(parseAnswer('```\nLine one.\nLine two.\n```')).toEqual({ script: 'Line one.\nLine two.', post: null });
   });
 });

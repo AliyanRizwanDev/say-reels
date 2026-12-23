@@ -59,6 +59,8 @@ export interface Reel {
   visuals: Record<number, Visual>;
   /** under every line that has no picture of its own; a video plays on through the whole reel */
   background?: Visual | null;
+  /** title, caption and hashtags for posting, from the chatbot answer or typed in the Export step */
+  post?: { title: string; caption: string; hashtags: string };
   style: Style;
 }
 

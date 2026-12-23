@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CHATBOTS, extractScript, ideaPrompt, LENGTHS, PLATFORMS, scriptPrompt, type Platform } from '../lib/prompts.ts';
+import { CHATBOTS, ideaPrompt, LENGTHS, parseAnswer, PLATFORMS, scriptPrompt, type ParsedAnswer, type Platform } from '../lib/prompts.ts';
 
 type Tab = 'idea' | 'script';
 
@@ -7,7 +7,7 @@ type Tab = 'idea' | 'script';
  * Help from any chatbot without an API key: copy a prompt, paste it into ChatGPT, Claude, Gemini or Perplexity,
  * and paste the answer back here.
  */
-export function ChatbotHelper({ initial, hasScript, onScript }: { initial: Tab; hasScript: boolean; onScript: (s: string) => void }) {
+export function ChatbotHelper({ initial, hasScript, onAnswer }: { initial: Tab; hasScript: boolean; onAnswer: (a: ParsedAnswer) => void }) {
   const [tab, setTab] = useState<Tab>(initial);
   const [niche, setNiche] = useState('');
   const [audience, setAudience] = useState('');
@@ -32,10 +32,10 @@ export function ChatbotHelper({ initial, hasScript, onScript }: { initial: Tab; 
   };
 
   const useAnswer = () => {
-    const script = extractScript(answer);
-    if (!script) return setError('There is no script in that answer. Paste the whole reply, including the code block.');
+    const parsed = parseAnswer(answer);
+    if (!parsed.script) return setError('There is no script in that answer. Paste the whole reply, including the code block.');
     if (hasScript && !confirm('Replace the script you have with this one?')) return;
-    onScript(script);
+    onAnswer(parsed);
     setAnswer('');
   };
 
@@ -112,7 +112,7 @@ export function ChatbotHelper({ initial, hasScript, onScript }: { initial: Tab; 
 
       {tab === 'script' && (
         <div className="helper-body" role="tabpanel">
-          <p>The prompt includes the script rules below, so the answer comes back in the right format. Paste the whole answer here and the script is taken from its code block.</p>
+          <p>The prompt includes the script rules below, so the answer comes back in the right format. It also asks for a title, a post caption and hashtags. Paste the whole answer here: the script goes into the editor, and the rest waits for you on the Export step.</p>
           <div className="field">
             <label className="label" htmlFor="idea">
               The idea

@@ -79,36 +79,77 @@ Answer in two parts, in this order, with nothing after PART B.
 PART A: NOTES (for me to read)
 - Three hooks you considered, and which one you used and why.
 - Every fact in the script, marked CONFIRMED (with where you saw it), LIKELY or UNSURE.
-- A caption for the post (one or two sentences, the first line repeats the hook) and 3 to 5 hashtags.
 - The picture or clip I need for each line, numbered to match the script lines.
 
-PART B: THE SCRIPT (one code block)
-Only the script inside one code block, so I can copy it with one click. One line per shot, cues in square brackets, emphasis in asterisks, no line numbers, no headings, no stage directions other than the cues.
+PART B: FOR THE APP (one code block)
+Everything below goes inside ONE code block, so I can copy it with one click. Write each marker line exactly as shown (two @ signs, capitals), with its text on the lines under it.
+
+@@SCRIPT: one line per shot, cues in square brackets, emphasis in asterisks. No line numbers, headings or stage directions other than the cues.
+@@TITLE: the video title, under 60 characters, with the words people would search for first. It makes one specific promise the script keeps. No emoji, no clickbait the script cannot back up. On YouTube Shorts this is the title; on Reels and TikTok I put it on the cover.
+@@CAPTION: the text under the post, two or three short sentences. The first line repeats the hook in other words, the last one asks a question people can answer in the comments.
+@@HASHTAGS: 3 to 5 hashtags on one line, from broad to specific, the way people in this niche search.
 
 Example of the format:
 \`\`\`
+@@SCRIPT
 [excited] Octopuses have *three* hearts.
 Two of them pump blood through the gills.
 [serious] The third one stops beating when they swim.
 That is why they would rather crawl than swim.
+@@TITLE
+Why Octopuses Have Three Hearts
+@@CAPTION
+One heart is not enough when you live underwater. The third one even stops when they swim. Did you know this?
+@@HASHTAGS
+#ocean #animalfacts #octopus #marinebiology
 \`\`\``;
 }
 
-/**
- * The script from a pasted chatbot answer: the contents of the last code block when there is one (PART B comes
- * last), otherwise the text as it is. Line numbers and bullet marks some chatbots add are removed.
- */
-export function extractScript(answer: string): string {
-  const blocks = [...answer.matchAll(/```[a-z]*\n([\s\S]*?)```/gi)].map((m) => m[1]);
-  const body = blocks.length ? blocks[blocks.length - 1] : answer;
-  return body
+export interface PostDetails {
+  title: string;
+  caption: string;
+  hashtags: string;
+}
+
+export interface ParsedAnswer {
+  script: string;
+  post: PostDetails | null;
+}
+
+const clean = (body: string) =>
+  body
     .replace(/\r\n?/g, '\n')
     .split('\n')
     .map((l) => l.replace(/^\s*(\d+[.)]|[-*\u2022])\s+(?=\S)/, '').trim())
     .filter((l, i, all) => l || (i > 0 && all[i - 1]))
     .join('\n')
     .trim();
+
+/**
+ * A pasted chatbot answer, split into the script and the post details. Reads the last code block when there is
+ * one (PART B comes last), otherwise the whole text. Without @@ markers, everything is the script.
+ */
+export function parseAnswer(answer: string): ParsedAnswer {
+  const blocks = [...answer.matchAll(/```[a-z]*\n([\s\S]*?)```/gi)].map((m) => m[1]);
+  const body = blocks.length ? blocks[blocks.length - 1] : answer;
+  if (!/^\s*@@[A-Z]+/m.test(body)) return { script: clean(body), post: null };
+
+  const parts: Record<string, string> = {};
+  let key = 'SCRIPT';
+  for (const line of body.replace(/\r\n?/g, '\n').split('\n')) {
+    const m = line.match(/^\s*@@\s*([A-Z]+)\s*:?\s*(.*)$/);
+    if (m) {
+      key = m[1];
+      parts[key] = m[2] ? `${m[2]}\n` : '';
+    } else parts[key] = (parts[key] ?? '') + `${line}\n`;
+  }
+  const one = (k: string) => (parts[k] ?? '').trim();
+  const post = { title: one('TITLE').split('\n')[0].replace(/^["']|["']$/g, ''), caption: one('CAPTION'), hashtags: one('HASHTAGS').replace(/\s+/g, ' ') };
+  return { script: clean(parts.SCRIPT ?? ''), post: post.title || post.caption || post.hashtags ? post : null };
 }
+
+/** Only the script from a pasted answer. */
+export const extractScript = (answer: string) => parseAnswer(answer).script;
 
 export const CHATBOTS = [
   { name: 'ChatGPT', url: 'https://chatgpt.com/' },

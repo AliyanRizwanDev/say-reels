@@ -62,9 +62,10 @@ export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed:
           key={helper}
           initial={helper}
           hasScript={!!reel.script.trim()}
-          onScript={(script) => {
+          onAnswer={({ script, post }) => {
             const first = parseScript(script).beats[0]?.text.slice(0, 48);
-            update({ script, ...(reel.title === 'Untitled reel' && first ? { title: first } : {}) });
+            const title = post?.title || (reel.title === 'Untitled reel' ? first : undefined);
+            update({ script, ...(title ? { title } : {}), ...(post ? { post } : {}) });
             setHelper(null);
           }}
         />
@@ -79,6 +80,9 @@ export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed:
           Title
         </label>
         <input id="title" type="text" value={reel.title} onChange={(e) => update({ title: e.target.value })} />
+        {reel.post && (reel.post.caption || reel.post.hashtags) && (
+          <span className="muted post-hint">The caption and hashtags from the chatbot are saved. You will find them at the end of the Export step.</span>
+        )}
       </div>
 
       <div className="field">
