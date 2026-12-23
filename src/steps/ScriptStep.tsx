@@ -3,7 +3,7 @@ import { Teleprompter } from '../components/Teleprompter.tsx';
 import type { Reel } from '../lib/reel.ts';
 import { CUES, type ParsedScript } from '../lib/script.ts';
 
-export function ScriptStep({ reel, parsed, update }: { reel: Reel; parsed: ParsedScript; update: (c: Partial<Reel>) => void }) {
+export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed: ParsedScript; update: (c: Partial<Reel>) => void; next: () => void }) {
   const [rehearse, setRehearse] = useState(false);
   const [line, setLine] = useState(0);
 
@@ -11,8 +11,8 @@ export function ScriptStep({ reel, parsed, update }: { reel: Reel; parsed: Parse
     const el = document.getElementById('script') as HTMLTextAreaElement | null;
     if (!el) return;
     const at = el.value.lastIndexOf('\n', el.selectionStart - 1) + 1;
-    const next = `${el.value.slice(0, at)}[${cue}] ${el.value.slice(at).replace(/^\[[^\]]*\]\s*/, '')}`;
-    update({ script: next });
+    const text = `${el.value.slice(0, at)}[${cue}] ${el.value.slice(at).replace(/^\[[^\]]*\]\s*/, '')}`;
+    update({ script: text });
     requestAnimationFrame(() => el.focus());
   };
 
@@ -105,6 +105,12 @@ export function ScriptStep({ reel, parsed, update }: { reel: Reel; parsed: Parse
           ))}
         </ul>
       )}
+
+      <div className="step-foot">
+        <button className="btn btn-primary" disabled={!parsed.beats.length || parsed.notes.some((n) => n.level === 'error')} onClick={next}>
+          Next: voice
+        </button>
+      </div>
     </section>
   );
 }

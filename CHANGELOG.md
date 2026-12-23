@@ -2,6 +2,12 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.4.0
+
+- Step 2, Voice: record in the browser with a countdown and the teleprompter. Space moves to the next line and saves where each line started.
+- Or upload a voice file (MP3, WAV, M4A, OGG), such as one made in ElevenLabs. No API keys.
+- Waveform with playhead and line marks; click to seek. Recordings stop at 90 seconds.
+
 ## 0.3.0
 
 - Reels and their media are saved in the browser with IndexedDB and saved again half a second after each edit.

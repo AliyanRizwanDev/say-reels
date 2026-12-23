@@ -360,3 +360,76 @@ code {
   font: 800 26px/1.1 var(--display);
   letter-spacing: -0.02em;
 }
+
+/* ---------- voice ---------- */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+}
+
+.choice {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  justify-items: start;
+  padding: 20px;
+  background: var(--card);
+}
+
+.choice + .choice {
+  border-left: 1px solid var(--rule);
+}
+
+.choice h3 {
+  font-size: 22px;
+}
+
+.voice-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.voice-panel audio {
+  width: 100%;
+}
+
+.waveform {
+  width: 100%;
+  height: 64px;
+  cursor: pointer;
+  display: block;
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.rec-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--flare);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+kbd {
+  font: 500 12px/1 var(--mono);
+  border: 1px solid var(--ink);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--card);
+}

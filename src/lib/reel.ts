@@ -8,6 +8,8 @@ export interface VoiceRef {
   mime: string;
   durationSec: number;
   source: 'recorded' | 'uploaded';
+  /** seconds at which the reader moved to each line while recording; a fallback for timing */
+  marks?: number[];
 }
 
 export interface WordTime {
