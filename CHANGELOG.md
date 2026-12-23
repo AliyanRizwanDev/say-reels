@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.5.0
+
+- Step 3, Timing: Whisper (tiny, multilingual, 8-bit) runs in a web worker and finds when each word is said. The model downloads once, about 40 MB, and is cached.
+- The transcript is aligned to the script word by word, so captions always show what you wrote; misheard words get times between their neighbours.
+- Without recognition: use the line taps from recording, or spread the words evenly.
+- Play from any line or word; the spoken word is highlighted while the voice plays. A warning when less than 60% of the script is heard.
+
 ## 0.4.0
 
 - Step 2, Voice: record in the browser with a countdown and the teleprompter. Space moves to the next line and saves where each line started.

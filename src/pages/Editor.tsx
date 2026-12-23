@@ -4,6 +4,8 @@ import { parseScript, type ParsedScript } from '../lib/script.ts';
 import { useReel } from '../lib/useReel.ts';
 import { ScriptStep } from '../steps/ScriptStep.tsx';
 import { VoiceStep } from '../steps/VoiceStep.tsx';
+import { TimingStep, timingIsCurrent } from '../steps/TimingStep.tsx';
+import { scriptKey } from '../lib/reel.ts';
 
 export type StepId = 'script' | 'voice' | 'timing' | 'visuals' | 'style' | 'export';
 
@@ -37,6 +39,13 @@ const STEPS: StepDef[] = [
     blocked: (_, p) => (p.beats.length ? null : 'Write the script first'),
     done: (r) => !!r.voice,
     render: (p) => <VoiceStep {...p} />,
+  },
+  {
+    id: 'timing',
+    name: 'Timing',
+    blocked: (r) => (r.voice ? null : 'Add your voice first'),
+    done: (r, p) => timingIsCurrent(r, scriptKey(p.words.map((w) => w.norm))),
+    render: (p) => <TimingStep {...p} />,
   },
 ];
 
