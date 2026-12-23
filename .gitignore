@@ -5,3 +5,4 @@ dist
 .env
 coverage
 e2e/.fixtures
+e2e/.*.mjs
