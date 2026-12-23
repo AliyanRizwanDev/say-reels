@@ -300,11 +300,20 @@ function drawCaption(g: Ctx, style: Style, group: CapGroup, t: number) {
       break;
     }
     case 'serif': {
-      g.font = `italic 400 96px ${FONT.serif}`;
+      g.font = `italic 400 100px ${FONT.serif}`;
       g.globalAlpha = easeOut(clamp((t - group.start) / 0.2));
-      g.shadowColor = 'rgba(0,0,0,0.55)';
-      g.shadowBlur = 24;
-      const placed = layout(g, group.words.map((w) => w.text), 900, 104, cy);
+      const placed = layout(g, group.words.map((w) => w.text), 900, 108, cy);
+      // a soft dark band behind the words: thin serif type gets lost on bright or busy pictures
+      const top = Math.min(...placed.map((p) => p.y)) - 150;
+      const bottom = Math.max(...placed.map((p) => p.y)) + 150;
+      const band = g.createLinearGradient(0, top, 0, bottom);
+      band.addColorStop(0, 'rgba(12,10,8,0)');
+      band.addColorStop(0.5, 'rgba(12,10,8,0.5)');
+      band.addColorStop(1, 'rgba(12,10,8,0)');
+      g.fillStyle = band;
+      g.fillRect(0, top, W, bottom - top);
+      g.shadowColor = 'rgba(0,0,0,0.7)';
+      g.shadowBlur = 28;
       for (const p of placed) {
         g.fillStyle = group.words[p.i].emphasis ? accent : '#FFFFFF';
         g.fillText(p.text, p.x, p.y);

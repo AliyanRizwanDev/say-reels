@@ -2,6 +2,14 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.4.0
+
+- The landing page demo now plays three sample reels from real faceless niches (animal facts, space, history) over real photos, each in a different caption look. Buttons under the phone switch between them, and each one moves on to the next when it ends.
+- Around the canvas sits a feed-style overlay drawn in HTML: account name, post caption, like, comment and share counts, and a progress bar. It is never part of an export.
+- The 15 photos are CC0 or public domain, most of them NASA's, cropped to 720x1280 at about 60 KB each. Only the playing reel's photos load, plus the next one's while it plays. Sources are in public/demo/CREDITS.md.
+- The demo canvas draws at the screen's pixel density, so it is sharp on Retina displays.
+- Story captions get a soft dark band behind them. Thin serif type was hard to read over bright pictures such as the Moon's surface. This applies to exports too.
+
 ## 1.3.0
 
 - Visuals step: Auto-pick finds a picture or clip for every line. It searches Openverse and Wikimedia Commons (no key needed), about 30 results per line, scores them on search rank, how close they are to 9:16 and how sharp they are, and picks one of the top three. Pictures you uploaded yourself are kept.

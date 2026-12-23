@@ -96,7 +96,7 @@ main {
 }
 
 @media (max-width: 520px) {
-  .mode-toggle {
+  .segmented.mode-toggle {
     display: none;
   }
 }
