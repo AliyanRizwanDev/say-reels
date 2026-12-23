@@ -67,3 +67,16 @@ main {
   font-size: 13px;
   color: var(--graphite);
 }
+
+.btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    gap: 8px;
+  }
+  .topbar nav a[href='#/pricing'] {
+    display: none;
+  }
+}

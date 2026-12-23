@@ -2,6 +2,11 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.9.0
+
+- Landing page: the hero plays a real reel drawn live by the renderer and changes caption look each loop. Numbered bands separated by rules: how it works, recording your own voice, and Say Reels against a typical caption app.
+- Top bar fits phones: buttons do not wrap, Pricing moves to the footer under 520 px.
+
 ## 0.8.0
 
 - Free and Pro. Free: unlimited reels, three caption looks, a small "Made with Say Reels" label. Pro, one payment: no label, all looks.
