@@ -2,6 +2,16 @@
 
 Each version is one tagged commit. Newest first.
 
+## 1.3.0
+
+- Visuals step: Auto-pick finds a picture or clip for every line. It searches Openverse and Wikimedia Commons (no key needed), about 30 results per line, scores them on search rank, how close they are to 9:16 and how sharp they are, and picks one of the top three. Pictures you uploaded yourself are kept.
+- Choose on a line opens everything that line found, with Tall and Video badges, and a click swaps it in. Each line has its own search words, filled in from its strongest words and the reel's subject.
+- Credits that a licence asks for are saved with the picture and shown under the line.
+- The script prompt can return search words for each line (@@VISUALS), which auto-pick uses first.
+- Openverse gives a visitor about ten searches a day, so results are kept for the visit, Commons gets two more tries when it is busy, and a line that finds nothing falls back to the subject alone.
+- Pexels is ready behind `VITE_MEDIA_PROXY` for when a proxy with a key is set up.
+- An Admin and Viewer switch in the top bar, shown only when the app runs on your own computer. Admin has everything Pro has, for testing exports; the public site never shows it.
+
 ## 1.2.0
 
 - The script prompt now asks for a title, a post caption and 3 to 5 hashtags. They come back inside the same code block as the script, each under its own @@ marker, the way iTalkStudio reads its answers.

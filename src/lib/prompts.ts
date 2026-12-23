@@ -88,6 +88,7 @@ Everything below goes inside ONE code block, so I can copy it with one click. Wr
 @@TITLE: the video title, under 60 characters, with the words people would search for first. It makes one specific promise the script keeps. No emoji, no clickbait the script cannot back up. On YouTube Shorts this is the title; on Reels and TikTok I put it on the cover.
 @@CAPTION: the text under the post, two or three short sentences. The first line repeats the hook in other words, the last one asks a question people can answer in the comments.
 @@HASHTAGS: 3 to 5 hashtags on one line, from broad to specific, the way people in this niche search.
+@@VISUALS: one line per script line, in the same order: two to four plain words to search free stock photo and video sites for that shot, like "octopus swimming reef". Name things a camera can film, not ideas.
 
 Example of the format:
 \`\`\`
@@ -102,6 +103,11 @@ Why Octopuses Have Three Hearts
 One heart is not enough when you live underwater. The third one even stops when they swim. Did you know this?
 @@HASHTAGS
 #ocean #animalfacts #octopus #marinebiology
+@@VISUALS
+octopus close up
+octopus gills underwater
+octopus swimming
+octopus crawling sea floor
 \`\`\``;
 }
 
@@ -114,6 +120,8 @@ export interface PostDetails {
 export interface ParsedAnswer {
   script: string;
   post: PostDetails | null;
+  /** stock search words per script line, when the answer has them */
+  visuals: string[];
 }
 
 const clean = (body: string) =>
@@ -132,7 +140,7 @@ const clean = (body: string) =>
 export function parseAnswer(answer: string): ParsedAnswer {
   const blocks = [...answer.matchAll(/```[a-z]*\n([\s\S]*?)```/gi)].map((m) => m[1]);
   const body = blocks.length ? blocks[blocks.length - 1] : answer;
-  if (!/^\s*@@[A-Z]+/m.test(body)) return { script: clean(body), post: null };
+  if (!/^\s*@@[A-Z]+/m.test(body)) return { script: clean(body), post: null, visuals: [] };
 
   const parts: Record<string, string> = {};
   let key = 'SCRIPT';
@@ -145,7 +153,8 @@ export function parseAnswer(answer: string): ParsedAnswer {
   }
   const one = (k: string) => (parts[k] ?? '').trim();
   const post = { title: one('TITLE').split('\n')[0].replace(/^["']|["']$/g, ''), caption: one('CAPTION'), hashtags: one('HASHTAGS').replace(/\s+/g, ' ') };
-  return { script: clean(parts.SCRIPT ?? ''), post: post.title || post.caption || post.hashtags ? post : null };
+  const visuals = clean(parts.VISUALS ?? '').split('\n').map((l) => l.replace(/^["']|["']$/g, '').trim()).filter(Boolean);
+  return { script: clean(parts.SCRIPT ?? ''), post: post.title || post.caption || post.hashtags ? post : null, visuals };
 }
 
 /** Only the script from a pasted answer. */

@@ -6,6 +6,7 @@
 // Keys are stored in localStorage on this device only.
 import { useSyncExternalStore } from 'react';
 import { CONFIG } from '../config.ts';
+import { useAdmin } from './admin.ts';
 
 const API = 'https://api.lemonsqueezy.com/v1/licenses';
 const STORE_KEY = 'say-reels.licence';
@@ -133,7 +134,8 @@ const subscribe = (fn: () => void) => {
   };
 };
 
-export function useLicence(): { licence: Licence | null; pro: boolean } {
+export function useLicence(): { licence: Licence | null; pro: boolean; admin: boolean } {
   const licence = useSyncExternalStore(subscribe, () => cached);
-  return { licence, pro: isPro(licence) };
+  const admin = useAdmin();
+  return { licence, pro: admin || isPro(licence), admin };
 }

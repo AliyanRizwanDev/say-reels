@@ -80,3 +80,23 @@ main {
     display: none;
   }
 }
+
+.mode-toggle {
+  margin-right: 8px;
+}
+
+.segmented.mode-toggle button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.segmented.mode-toggle button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 520px) {
+  .mode-toggle {
+    display: none;
+  }
+}

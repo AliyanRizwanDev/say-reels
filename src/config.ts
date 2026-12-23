@@ -9,6 +9,8 @@ export const CONFIG = {
   storeId: Number(env.VITE_LS_STORE_ID) || null,
   productId: Number(env.VITE_LS_PRODUCT_ID) || null,
   price: (env.VITE_PRO_PRICE as string | undefined) || '\u20ac24',
+  /** Base URL of a proxy that adds the Pexels API key (see docs/LAUNCH.md). Empty: Pexels is skipped. */
+  mediaProxy: ((env.VITE_MEDIA_PROXY as string | undefined) ?? '').replace(/\/$/, ''),
   /** Public repository, linked from the footer. */
   repoUrl: (env.VITE_REPO_URL as string | undefined) || 'https://github.com/AliyanRizwanDev/say-reels',
 };

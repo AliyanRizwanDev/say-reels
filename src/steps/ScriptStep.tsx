@@ -62,10 +62,11 @@ export function ScriptStep({ reel, parsed, update, next }: { reel: Reel; parsed:
           key={helper}
           initial={helper}
           hasScript={!!reel.script.trim()}
-          onAnswer={({ script, post }) => {
+          onAnswer={({ script, post, visuals }) => {
             const first = parseScript(script).beats[0]?.text.slice(0, 48);
             const title = post?.title || (reel.title === 'Untitled reel' ? first : undefined);
-            update({ script, ...(title ? { title } : {}), ...(post ? { post } : {}) });
+            const queries = visuals.length ? Object.fromEntries(visuals.map((q, i) => [i, q])) : undefined;
+            update({ script, ...(title ? { title } : {}), ...(post ? { post } : {}), ...(queries ? { queries } : {}) });
             setHelper(null);
           }}
         />

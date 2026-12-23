@@ -15,7 +15,7 @@ A reel goes through six steps in the editor.
 1. Write the script, one line per shot. A cue such as `[excited]` reminds you how to read a line, and a word in `*asterisks*` pops in the captions. The editor warns when the hook is longer than 12 words, opens with a greeting, or the reel runs past 60 seconds.
 2. Record yourself with a teleprompter that scrolls as you read (press Space at each new line), or upload a voice file you already have, such as an MP3 from ElevenLabs. No API keys are needed.
 3. Whisper runs in a web worker and finds when each word was said. The result is matched to your script, so the captions show what you wrote even when a word is misheard.
-4. Give each line a picture, a clip or a plain colour, or put one background clip under the whole reel.
+4. Give each line a picture, a clip or a plain colour, or put one background clip under the whole reel. Auto-pick searches openly licensed photos and clips for every line and picks the best fit; Choose shows the 30 or so it found for a line so you can swap.
 5. Pick one of five caption looks, a word colour and the caption height. The hook card and the slow zoom can be turned off.
 6. Export an H.264 MP4 at 30 fps with AAC sound. A 15-second reel takes about 5 seconds on an M-series Mac. An SRT captions file is available too.
 
@@ -43,6 +43,8 @@ There is one renderer. [src/render/scene.ts](src/render/scene.ts) draws the fram
 The hard part of the timing step is matching, since Whisper's transcript is used only for its timestamps. [src/lib/align.ts](src/lib/align.ts) lines up the heard words with the script words using global sequence alignment (Needleman-Wunsch). Near matches count, such as "3" for "three", and a word that was misheard gets a time between its neighbours. On the test voice, 98% of the script's words were matched.
 
 Clips in the export are decoded at exact frame times. The exporter first lists every timestamp a clip will be asked for, then reads them in order through Mediabunny's `CanvasSink`, so the picture stays in step with the voice.
+
+Auto-pick ([src/media](src/media)) needs no key. It searches [Openverse](https://openverse.org) and [Wikimedia Commons](https://commons.wikimedia.org) straight from the browser, and Pexels too when a small proxy holding a Pexels key is set in `VITE_MEDIA_PROXY`. A line's search words are its emphasised and longest words plus the reel's subject, which is taken from the hook. A chatbot answer can also suggest them. Results are scored on how high the source ranked them, how close they are to a tall 9:16 frame and how sharp they are, and one of the top three is picked at random so two reels on one topic do not look the same. Credits that a licence asks for are kept with the picture. Openverse allows a visitor about ten searches a day, so results are kept for the visit and a line that finds nothing falls back to a search for the subject alone.
 
 Reels and their media are kept in IndexedDB ([src/lib/store.ts](src/lib/store.ts)). The speech model is `whisper-tiny_timestamped` with a full-precision encoder and an 8-bit decoder. It is about 65 MB, downloaded once and then cached. An 8-bit encoder was tried first and repeated one phrase over and over; it matched 18% of the words.
 

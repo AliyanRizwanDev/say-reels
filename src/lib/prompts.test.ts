@@ -53,12 +53,16 @@ What time do you wake up?
 @@HASHTAGS
 #sleep   #health
 #sleepscience
+@@VISUALS
+person awake in bed night
+sleep brain scan
 \`\`\``;
 
   it('splits the script from the title, caption and hashtags', () => {
     const a = parseAnswer(answer);
     expect(a.script).toBe('[curious] Ever wake up at *3 am*?\nYour body is switching sleep stages.');
     expect(a.post).toEqual({ title: 'Why You Wake Up at 3 AM', caption: 'It is not random.\nWhat time do you wake up?', hashtags: '#sleep #health #sleepscience' });
+    expect(a.visuals).toEqual(['person awake in bed night', 'sleep brain scan']);
   });
 
   it('reads markers with the text on the same line', () => {
@@ -68,6 +72,6 @@ What time do you wake up?
   });
 
   it('treats an answer without markers as only a script', () => {
-    expect(parseAnswer('```\nLine one.\nLine two.\n```')).toEqual({ script: 'Line one.\nLine two.', post: null });
+    expect(parseAnswer('```\nLine one.\nLine two.\n```')).toEqual({ script: 'Line one.\nLine two.', post: null, visuals: [] });
   });
 });

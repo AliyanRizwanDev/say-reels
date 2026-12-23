@@ -31,7 +31,18 @@ export interface Timing {
 
 export type Visual =
   | { kind: 'paint'; paint: PaintId }
-  | { kind: 'media'; blob: string; mime: string; name: string; width: number; height: number };
+  | {
+      kind: 'media';
+      blob: string;
+      mime: string;
+      name: string;
+      width: number;
+      height: number;
+      /** for media found by search: the credit its licence asks for (empty when none), and where it came from */
+      credit?: string;
+      page?: string;
+      candidate?: string;
+    };
 
 export type PaintId = 'ink' | 'flare' | 'paper' | 'sun' | 'sea' | 'grid';
 
@@ -61,6 +72,8 @@ export interface Reel {
   background?: Visual | null;
   /** title, caption and hashtags for posting, from the chatbot answer or typed in the Export step */
   post?: { title: string; caption: string; hashtags: string };
+  /** search words per line for finding pictures; a line without one uses words from the line */
+  queries?: Record<number, string>;
   style: Style;
 }
 
