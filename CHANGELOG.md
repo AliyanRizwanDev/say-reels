@@ -2,6 +2,13 @@
 
 Each version is one tagged commit. Newest first.
 
+## 0.8.0
+
+- Free and Pro. Free: unlimited reels, three caption looks, a small "Made with Say Reels" label. Pro, one payment: no label, all looks.
+- Licence keys through the Lemon Squeezy License API, called straight from the browser (it allows CORS and needs no secret). Activate once per browser, recheck weekly, 30 days of offline grace, deactivate to move a key. Keys from another store or product are refused.
+- Pricing page: one comparison table, licence form, questions and answers.
+- Checkout link, store and product IDs and price come from VITE_ variables (.env.example).
+
 ## 0.7.0
 
 - Step 6, Export: renders every frame with the same code as the preview and encodes H.264 1080x1920 at 30 fps with AAC sound through WebCodecs and Mediabunny. A 15 second reel takes about 5 seconds on an M-series Mac.

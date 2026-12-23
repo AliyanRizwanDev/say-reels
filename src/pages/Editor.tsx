@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { Reel } from '../lib/reel.ts';
 import { parseScript, type ParsedScript } from '../lib/script.ts';
 import { useReel } from '../lib/useReel.ts';
+import { useLicence } from '../lib/licence.ts';
 import { ScriptStep } from '../steps/ScriptStep.tsx';
 import { VoiceStep } from '../steps/VoiceStep.tsx';
 import { TimingStep, timingIsCurrent } from '../steps/TimingStep.tsx';
@@ -78,7 +79,7 @@ const STEPS: StepDef[] = [
 
 export function Editor({ id }: { id: string }) {
   const { reel, update, saved } = useReel(id);
-  const pro = false;
+  const { pro } = useLicence();
   const [step, setStep] = useState<StepId>('script');
   const parsed = useMemo(() => parseScript(reel?.script ?? ''), [reel?.script]);
 
